@@ -1,0 +1,5 @@
+flask
+plaid-python
+psycopg2-binary
+requests
+discord-webhook

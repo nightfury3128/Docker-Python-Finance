@@ -1,0 +1,27 @@
+<html>
+<head>
+  <script src="https://cdn.plaid.com/link/v2/stable/link-initialize.js"></script>
+</head>
+<body>
+<script>
+fetch("/create_link_token")
+.then(r => r.json())
+.then(config => {
+  const handler = Plaid.create({
+    token: config.link_token,
+    onSuccess: function(public_token, metadata) {
+      fetch("/exchange_public_token", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          public_token: public_token,
+          bank_name: metadata.institution.name
+        })
+      });
+    }
+  });
+  handler.open();
+});
+</script>
+</body>
+</html>
